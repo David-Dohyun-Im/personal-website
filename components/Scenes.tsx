@@ -8,14 +8,18 @@ export default function Scenes({ scenes }: { scenes: { scene: string; credit?: s
 
   useEffect(() => {
     const canHover = matchMedia('(hover: hover) and (min-width: 1001px)');
-    if (!canHover.matches) return;
     // fetch once the page has settled, so the first hover is instant
     const timer = setTimeout(() => {
+      if (!canHover.matches) return;
       setReady(true);
       for (const { scene } of scenes) new Image().src = `/images/scenes/${scene}.webp`;
     }, 600);
     const nameOf = (e: Event) => (e.target as Element).closest?.<HTMLElement>('a[data-scene]')?.dataset.scene;
-    const enter = (e: Event) => { if (nameOf(e) && (e.type !== 'focusin' || (e.target as Element).matches(':focus-visible'))) setReady(true); setOn(nameOf(e)); };
+    const enter = (e: Event) => {
+      if (!canHover.matches) return; // checked each time, since the window can be resized
+      if (nameOf(e) && (e.type !== 'focusin' || (e.target as Element).matches(':focus-visible'))) setReady(true);
+      setOn(nameOf(e));
+    };
     const leave = () => setOn(undefined);
     document.addEventListener('mouseover', enter);
     document.addEventListener('focusin', enter);
