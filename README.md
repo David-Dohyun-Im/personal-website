@@ -21,4 +21,4 @@ Put images in `images/`.
 `node build.mjs` → `dist/`
 
 ## Fonts
-The site uses Suisse Int'l (Swiss Typefaces), a licensed font. Do not commit the font files. The build reads them from the Vercel env vars `FONT_SUISSE_REGULAR` and `FONT_SUISSE_MEDIUM` (base64 Latin WOFF2 subsets). Without them, the site uses system fonts.
+The site uses ABC Diatype (Dinamo), a licensed font. Do not commit the font files. The build reads them from the Vercel env vars `FONT_DIATYPE_REGULAR` and `FONT_DIATYPE_MEDIUM` (base64 Latin WOFF2 subsets). Without them, the site uses system fonts.
