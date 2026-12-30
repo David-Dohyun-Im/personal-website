@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { FEATURES } from '@/lib/features';
 
 /** Which feature carries each product; without one, they all matter a little. The strengths are for illustration, not measured. */
-const PRODUCTS: [name: string, feature?: number][] = [['Factory', 6], ['Frontier lab', 3], ['Platform', 4], ['Luxury', 2], ['AI consumer app']];
+const PRODUCTS: [name: string, feature?: number][] = [['Factory', 6], ['Frontier lab', 3], ['Platform', 4], ['Luxury', 2], ['AI application']];
 const MIXED = [.7, .55, .85, .6, .5, .65, .45];
 const HIDDEN = [5, 4];
 
