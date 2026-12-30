@@ -17,7 +17,6 @@ export const PLACES: Record<string, Place> = {
   'Founders Inc': { href: 'https://f.inc/', scene: 'founders-inc', by: 'Gregory Varnum', lic: BYSA, src: WM + 'View_from_Fort_Mason_-_March_2018_(0082).jpg' },
 
   // investors, on the Sume page
-  'Brian Yun': { href: 'https://x.com/brianyunmd', bio: 'CEO at [Endo Health](https://endohealth.ai)' },
   'Juyoung Hong': { href: 'https://www.linkedin.com/in/juyoung-hong', bio: 'CEO at [Rapport Labs](https://rapportlabs.kr)' },
   'Keith Ryu': { href: 'https://x.com/kibaekr', bio: 'Ex-CEO at [Fountain](https://www.fountain.com)' },
   'Woonyeon Kim': { href: 'https://www.linkedin.com/in/jacobwkim', bio: 'CEO at [Gravity Labs](https://www.ahealth.app)' },
