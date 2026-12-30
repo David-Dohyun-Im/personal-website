@@ -1,6 +1,8 @@
 import type { NextConfig } from 'next';
 
 export default {
+  // keep visited and preloaded pages in memory for an hour
+  experimental: { staleTimes: { static: 3600 } },
   // the blog list lives on the home page
   redirects: async () => [{ source: '/blog', destination: '/#blog', permanent: false }],
   headers: async () => [

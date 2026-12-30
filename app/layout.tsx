@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import Opening from '@/components/Opening';
+import { posts } from '@/lib/content';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -12,6 +13,8 @@ export const metadata: Metadata = {
 
 const fonts = ['regular', 'medium'].map(w => `/fonts/diatype-${w}.woff2`).filter(f => existsSync('public' + f));
 
+const routes = ['/', '/failures', ...posts().slice(0, 10).map(p => `/blog/${p.slug}`)];
+
 export default function Layout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
@@ -21,7 +24,7 @@ export default function Layout({ children }: { children: ReactNode }) {
       </head>
       <body>
         {children}
-        <Opening />
+        <Opening routes={routes} />
       </body>
     </html>
   );
