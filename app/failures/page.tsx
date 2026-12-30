@@ -7,5 +7,5 @@ export const metadata: Metadata = { title: 'My failures' };
 
 export default function Failures() {
   const { body, scenes } = render(read('failures.md'));
-  return <Page path="/failures" scenes={scenes}><div className="plain">{body}</div></Page>;
+  return <Page path="/failures" scenes={scenes}>{body}</Page>;
 }
