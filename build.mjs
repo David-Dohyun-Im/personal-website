@@ -3,14 +3,13 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync, cpSync, rmSync, ex
 const SITE = { name: 'David Im', title: 'David Im' };
 const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 
-const layout = ({ title, body, active }) => `<!doctype html>
+const layout = ({ title, body }) => `<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="David Im — founder of Sume.">
 ${fontPreloads.join('')}<link rel="stylesheet" href="/style.css">
 </head><body><main>
-<nav><a href="/" class="${active==='home'?'on':''}">David Im</a><a href="/failures" class="${active==='failures'?'on':''}">My failures</a><a href="/blog" class="${active==='blog'?'on':''}">Blog</a></nav>
 ${body}
 <footer>© ${new Date().getFullYear()} David Im</footer>
 </main></body></html>`;
@@ -43,7 +42,7 @@ for (const [env, file] of Object.entries(FONTS)) {
 }
 
 // home
-write('dist/index.html', layout({ title: SITE.title, active: 'home', body: `
+write('dist/index.html', layout({ title: SITE.title, body: `
 <h1>David Im</h1>
 <p>I graduated from Korea University and I'm building <a href="https://sume.com">Sume</a>.</p>
 <p>I originally set out to become a research scientist, and studied system 2 reasoning. Then I remembered my dream, and started a company.</p>
@@ -55,7 +54,7 @@ write('dist/index.html', layout({ title: SITE.title, active: 'home', body: `
 </div>` }));
 
 // failures
-write('dist/failures/index.html', layout({ title: 'My failures — ' + SITE.title, active: 'failures', body: readFileSync('failures.html','utf8') }));
+write('dist/failures/index.html', layout({ title: 'My failures — ' + SITE.title, body: readFileSync('failures.html','utf8') + '<p class="sub"><a href="/">← David Im</a></p>' }));
 
 // blog
 const posts = existsSync('posts') ? readdirSync('posts').filter(f => f.endsWith('.md')).map(f => {
@@ -66,14 +65,15 @@ const posts = existsSync('posts') ? readdirSync('posts').filter(f => f.endsWith(
 }).sort((a,b) => b.date.localeCompare(a.date)) : [];
 
 for (const p of posts) {
-  write(`dist/blog/${p.slug}/index.html`, layout({ title: `${p.title} — ${SITE.title}`, active: 'blog', body: `
+  write(`dist/blog/${p.slug}/index.html`, layout({ title: `${p.title} — ${SITE.title}`, body: `
 <h1>${esc(p.title)}</h1><p class="sub">${esc(p.date)}</p>
 ${p.body}
 <p class="sub"><a href="/blog">← Blog</a></p>` }));
 }
-write('dist/blog/index.html', layout({ title: 'Blog — ' + SITE.title, active: 'blog', body: `
+write('dist/blog/index.html', layout({ title: 'Blog — ' + SITE.title, body: `
 <h1>Blog</h1>
 <ul class="plain">
 ${posts.map(p => `<li><a href="/blog/${p.slug}">${esc(p.title)}</a><time>${esc(p.date)}</time></li>`).join('\n')}
-</ul>` }));
+</ul>
+<p class="sub"><a href="/">← David Im</a></p>` }));
 console.log(`built: ${posts.length} posts`);
