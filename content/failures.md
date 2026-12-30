@@ -7,7 +7,6 @@
 
 ## Age 19
 
-- (This one was good.) My father suddenly got a job in the US, so I took a leave of absence from school and moved there.
 - While doing undergraduate research, I was set to write an IEEE Transactions paper. Then I suddenly moved to the US, and my professor dropped me.
 
 ## Age 20
