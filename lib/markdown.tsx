@@ -14,7 +14,8 @@ export function render(src: string) {
   let seen = 0, key = 0;
   const delay = () => ({ animationDelay: Math.round(Math.min(seen / Math.min(total, 1600), 1) * SWEEP) + 'ms' });
 
-  const words = (t: string): ReactNode[] => t.split(/(\s+)/).filter(Boolean).map(w => {
+  // "I" stays with the word after it, so it never hangs at the end of a line
+  const words = (t: string): ReactNode[] => t.replace(/(^|\s)I\s+(?=\S)/g, '$1I\u00a0').split(/([^\S\u00a0]+)/).filter(Boolean).map(w => {
     const style = delay();
     seen += w.length;
     return w.trim() ? <span key={key++} className="in word" style={style}>{w}</span> : w;

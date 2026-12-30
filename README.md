@@ -26,7 +26,7 @@ Put images in `public/images/`.
 Write `{{Korea University}}` in any text and it becomes a dotted link that shows a picture on hover. Names, links and photo credits are in `lib/places.ts`; the pictures are in `public/images/scenes/`. Photo licenses are listed at `/images/scenes/credits.txt`.
 
 ## Side rail
-The three tabs are in `components/Rail.tsx`.
+The tabs are in `components/Rail.tsx`.
 
 ## Local
 `npm install`, then `npm run dev`.
