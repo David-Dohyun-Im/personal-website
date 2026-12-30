@@ -21,4 +21,4 @@ Put images in `images/`.
 `node build.mjs` → `dist/`
 
 ## Fonts
-Headings use Instrument Serif and blog posts use Asta Sans (both Google Fonts, OFL). Other text uses the system sans-serif. Do not commit licensed font files.
+The site uses Suisse Int'l (Swiss Typefaces), a licensed font. Do not commit the font files. The build reads them from the Vercel env vars `FONT_SUISSE_REGULAR` and `FONT_SUISSE_MEDIUM` (base64 Latin WOFF2 subsets). Without them, the site uses system fonts.

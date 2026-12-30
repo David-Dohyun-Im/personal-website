@@ -11,8 +11,7 @@ const layout = ({ title, body }) => `<!doctype html>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="David Im — founder of Sume.">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">
+${fontPreloads}
 <link rel="stylesheet" href="/style.css">
 </head><body><main>
 ${body}
@@ -25,8 +24,7 @@ const postLayout = p => `<!doctype html>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(p.title)} — ${SITE.title}</title>
 <meta name="description" content="${attr(p.subtitle || p.title)}">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Asta+Sans:wght@400;500;600&display=swap">
+${fontPreloads}
 <link rel="stylesheet" href="/post.css">
 </head><body>
 <div class="top"><a href="/blog">← Blog</a></div>
@@ -62,6 +60,15 @@ rmSync('dist', { recursive: true, force: true });
 mkdirSync('dist', { recursive: true });
 cpSync('style.css', 'dist/style.css');
 cpSync('post.css', 'dist/post.css');
+// Suisse Int'l (Swiss Typefaces) is licensed: never commit the font files to this public repo.
+// The Latin WOFF2 subsets live in Vercel env vars (base64) and are written at build time.
+let fontPreloads = '';
+for (const [env, file] of [['FONT_SUISSE_REGULAR', 'suisse-regular.woff2'], ['FONT_SUISSE_MEDIUM', 'suisse-medium.woff2']]) {
+  if (!process.env[env]) { console.warn(`${env} is not set: falling back to system fonts`); continue; }
+  mkdirSync('dist/fonts', { recursive: true });
+  writeFileSync('dist/fonts/' + file, Buffer.from(process.env[env], 'base64'));
+  fontPreloads += `<link rel="preload" href="/fonts/${file}" as="font" type="font/woff2" crossorigin>`;
+}
 if (existsSync('images')) cpSync('images', 'dist/images', { recursive: true });
 
 // home
