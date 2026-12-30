@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import type { ReactNode } from 'react';
+import { Fragment, type ReactNode } from 'react';
+import { FIGURES } from './figures';
 import { PLACES } from './places';
 
 export const slugify = (t: string) => t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '');
@@ -7,7 +8,7 @@ export const slugify = (t: string) => t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu
 const SWEEP = 800; // ms for the opening fade to travel down the text
 
 /** Minimal markdown: ## and ### headings, > quotes, - and 1. lists, --- lines, ![alt](src), [text](url), **bold**, *em*,
- *  {{Name}} for a place in places.ts. A photo on its own line gets its text as a caption. */
+ *  {{Name}} for a place in places.ts, [[name]] for a drawing in figures.tsx. A photo on its own line gets its text as a caption. */
 export function render(src: string) {
   const scenes = new Set<string>();
   const total = src.length;
@@ -43,11 +44,10 @@ export function render(src: string) {
         const next = line.slice(at).match(/^[.,;:!?]+/)?.[0] ?? '';
         at += next.length;
         const link = anchor(name, href ?? place.href, place.scene);
-        out.push(place.bio
-          ? <span key={key++} className="who">{link}<span className="card"><b>{name}</b> {inline(place.bio)}</span></span>
-          : link);
-        // plain inline, so it never wraps away from the name
-        if (next) out.push(<span key={key++} className="in" style={delay()}>{next}</span>);
+        // plain inline or inside the card's box, so it never wraps away from the name
+        const after = next && <span key={key++} className="in" style={delay()}>{next}</span>;
+        if (place.bio) out.push(<span key={key++} className="who">{link}{after}<span className="card"><b>{name}</b> {inline(place.bio)}</span></span>);
+        else out.push(link, after);
       }
       else if (m[3]) out.push(<img key={key++} src={m[3]} alt={m[2]} />);
       else if (m[5]) out.push(anchor(m[4], m[5]));
@@ -66,6 +66,11 @@ export function render(src: string) {
         {caption && <figcaption>{caption}</figcaption>}
       </figure>
     );
+    const [, figure] = block.match(/^\[\[(.+)\]\]$/) ?? [];
+    if (figure) {
+      if (!FIGURES[figure]) throw new Error('No such figure: ' + figure);
+      return <Fragment key={key++}>{FIGURES[figure]}</Fragment>;
+    }
     if (block === '---') return <hr key={key++} />;
     if (block.startsWith('## ')) return <h2 key={key++} id={slugify(block.slice(3))}>{inline(block.slice(3))}</h2>;
     if (block.startsWith('### ')) return <h3 key={key++}>{inline(block.slice(4))}</h3>;

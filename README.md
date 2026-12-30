@@ -20,7 +20,7 @@ draft: true (optional, keeps the post off the site)
 Body. Separate paragraphs with a blank line. Supports ## and ### headings, > quotes, - and 1. lists, `---` lines, ![alt](/images/x.jpg), [links](url), **bold**, *italic*.
 ```
 
-Put images in `public/images/`.
+Put images in `public/images/`. A line with `[[name]]` puts in a drawing from `lib/figures.tsx`.
 
 ## Linking a name
 Write `{{Korea University}}` in any text and it becomes a dotted link that shows a picture on hover. Names, links and photo credits are in `lib/places.ts`; the pictures are in `public/images/scenes/`. Investors on the Sume page have a `bio` there instead, shown as a card. Photo licenses are listed at `/images/scenes/credits.txt`.

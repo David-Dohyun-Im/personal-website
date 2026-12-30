@@ -1,13 +1,12 @@
 ---
 title: Moats explained as neural nets
-date: 2026-12-31
+date: 2026-10-13
 ---
 The things that were called a moat are actually decomposed features of a moat.
 
 So it is a neural net with 7 features of decomposition.
 
-X = {first mover advantage, switching cost, brand, data, network effect, counter positioning, economies of scale}
-Y = {moat}
+[[moat vector]]
 
 A moat is a result, and there were these 7 explanations of moats. When you say "data is our moat", it actually means that the main feature that caused your moat was your data.
 
@@ -16,6 +15,8 @@ A moat is a result, and there were these 7 explanations of moats. When you say "
 Some products' Y may have a big causal relationship with a single feature. Like factory = economies of scale. Frontier lab = data. Platform = network effect. Luxury = brand.
 
 But for AI consumer (& prosumer) apps? One single feature doesn't have a strong causal relationship with the customer's product decision.
+
+[[moat net]]
 
 A lot of people try starting from the features. But that would not lead to the right optimization for Y, because like neural nets, the causal relationship between a feature and the result is chaotic.
 
@@ -39,9 +40,10 @@ Why did the customer have that emotion? We could explain it with its decompositi
 
 ---
 
-X = {first mover advantage, switching cost, brand, data, network effect, counter positioning, economies of scale}
-Y = {emotion}
+[[emotion vector]]
 
 When it comes to designing a product, you have to start from shaping the emotion.
+
+[[emotion net]]
 
 A lot of people make the mistake of starting from the features. But that would not lead to the right optimization for Y, because like neural nets, the causal relationship between a feature and the result is chaotic.

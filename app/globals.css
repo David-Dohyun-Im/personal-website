@@ -61,6 +61,30 @@ figcaption{margin-top:.6em;font-size:.8125rem;font-weight:400;letter-spacing:0}
 h1:has(+:is(.subtitle,time)),.subtitle{margin:0}
 .cover,.post img{display:block;width:100%;height:auto;margin:1.6em 0;border-radius:8px}
 .post{margin-top:1.4em}
+.net,.vector{--net:#1a8cff;margin:2em 0 2.4em}
+.net svg{display:block;width:100%;height:auto;overflow:visible}
+.net path{fill:none;stroke:var(--net);transition:stroke-width .5s var(--out),stroke-opacity .5s var(--out)}
+.net circle{stroke:var(--net);stroke-width:1.5;transition:fill .5s var(--out)}
+.net text{font-size:14px;font-weight:400;letter-spacing:0;fill:var(--ink);transition:fill .3s}
+.net .main{fill:var(--bright);font-weight:500}
+.net .heads text{font-size:12px;opacity:.7}
+.net .pulse{stroke:#0a4fa3;stroke-linecap:round;stroke-dasharray:.001 1.2;stroke-dashoffset:.1;animation:pulse 2.5s linear infinite}
+.net.back-prop .pulse{animation-direction:reverse}
+@keyframes pulse{from{stroke-dashoffset:.1}to{stroke-dashoffset:-1.1}}
+.picks{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 1.4em -10px}
+.picks button{padding:5px 10px;border:0;border-radius:99px;background:none;color:var(--ink);font:inherit;font-size:.8125rem;font-weight:400;letter-spacing:0;cursor:pointer;transition:background .18s,color .18s}
+.picks button:is(:hover,[aria-pressed=true]){color:var(--bright)}
+.picks button[aria-pressed=true]{background:#ececec}
+.vector{display:flex;align-items:center;gap:10px;font-size:1rem}
+.vector span{color:var(--bright)}
+.vector ul{position:relative;margin:0;padding:8px 14px;list-style:none;line-height:1.75}
+.vector li{margin:0}
+.vector ul::before,.vector ul::after{content:"";position:absolute;inset:0 auto 0 0;width:7px;border:1.5px solid var(--bright);border-right:0}
+.vector ul::after{inset:0 0 0 auto;border:1.5px solid var(--bright);border-left:0}
+.vector .out li{color:var(--net);font-weight:500}
+.vector i{flex:1;max-width:72px;min-width:10px;height:1.5px;margin:0 6px;background:linear-gradient(90deg,#d4d4d4,var(--net))}
+@media (max-width:600px){.net text{font-size:18px}.net .heads text{font-size:16px}.vector{gap:6px;font-size:.875rem}.vector ul{padding:6px 10px}.vector i{margin:0 2px}}
+@media (prefers-reduced-motion:reduce){.net .pulse{display:none}}
 .post hr{width:3rem;margin:2.4em 0;border:0;border-top:1px solid #d4d4d4}
 .post blockquote{padding-left:1em;border-left:2px solid #dcdcdc}
 
