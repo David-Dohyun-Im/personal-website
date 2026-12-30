@@ -18,7 +18,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 export default async function PostPage(props: Props) {
   const p = await find(props);
   const { body, scenes } = render(p.body);
-  const lang = /[가-힣]/.test(p.title) ? 'ko' : undefined; // the page itself is English
+  const lang = /[가-힣]/.test(p.body) ? 'ko' : undefined; // the page itself is English
   return (
     <Page path={`/thoughts/${p.slug}`} back={['Thoughts', '/thoughts']} scenes={scenes}>
       <h1 lang={lang}>{p.title}</h1>
