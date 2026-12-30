@@ -8,7 +8,9 @@ const layout = ({ title, body }) => `<!doctype html>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="David Im — founder of Sume.">
-${fontPreloads.join('')}<link rel="stylesheet" href="/style.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="/style.css">
 </head><body><main>
 ${body}
 <footer>© ${new Date().getFullYear()} David Im</footer>
@@ -30,21 +32,10 @@ rmSync('dist', { recursive: true, force: true });
 mkdirSync('dist', { recursive: true });
 cpSync('style.css', 'dist/style.css');
 
-// ABC Diatype is licensed: the files must never be committed to this public repo.
-// The Latin WOFF2 subsets live in Vercel env vars (base64) and are written at build time.
-const FONTS = { FONT_DIATYPE_REGULAR: 'diatype-regular.woff2', FONT_DIATYPE_MEDIUM: 'diatype-medium.woff2' };
-const fontPreloads = [];
-for (const [env, file] of Object.entries(FONTS)) {
-  if (!process.env[env]) { console.warn(`${env} is not set: falling back to system fonts`); continue; }
-  mkdirSync('dist/fonts', { recursive: true });
-  writeFileSync('dist/fonts/' + file, Buffer.from(process.env[env], 'base64'));
-  fontPreloads.push(`<link rel="preload" href="/fonts/${file}" as="font" type="font/woff2" crossorigin>`);
-}
-
 // home
 write('dist/index.html', layout({ title: SITE.title, body: `
 <h1>David Im</h1>
-<p>I graduated from Korea University and I'm building <a href="https://sume.com">Sume</a>.</p>
+<p class="lead">I graduated from Korea University and I'm building <a href="https://sume.com">Sume</a>.</p>
 <p>I originally set out to become a research scientist, and studied system 2 reasoning. Then I remembered my dream, and started a company.</p>
 <p>My dream is the pursuit of truth and eternal life, and to make the people around me happy.</p>
 <p>My short-term goal is to grow Sume into a billion-dollar company.</p>
@@ -54,7 +45,7 @@ write('dist/index.html', layout({ title: SITE.title, body: `
 </div>` }));
 
 // failures
-write('dist/failures/index.html', layout({ title: 'My failures — ' + SITE.title, body: readFileSync('failures.html','utf8') + '<p class="sub"><a href="/">← David Im</a></p>' }));
+write('dist/failures/index.html', layout({ title: 'My failures — ' + SITE.title, body: readFileSync('failures.html','utf8') + '<p class="back"><a href="/">← David Im</a></p>' }));
 
 // blog
 const posts = existsSync('posts') ? readdirSync('posts').filter(f => f.endsWith('.md')).map(f => {
@@ -68,12 +59,12 @@ for (const p of posts) {
   write(`dist/blog/${p.slug}/index.html`, layout({ title: `${p.title} — ${SITE.title}`, body: `
 <h1>${esc(p.title)}</h1><p class="sub">${esc(p.date)}</p>
 ${p.body}
-<p class="sub"><a href="/blog">← Blog</a></p>` }));
+<p class="back"><a href="/blog">← Blog</a></p>` }));
 }
 write('dist/blog/index.html', layout({ title: 'Blog — ' + SITE.title, body: `
 <h1>Blog</h1>
 <ul class="plain">
 ${posts.map(p => `<li><a href="/blog/${p.slug}">${esc(p.title)}</a><time>${esc(p.date)}</time></li>`).join('\n')}
 </ul>
-<p class="sub"><a href="/">← David Im</a></p>` }));
+<p class="back"><a href="/">← David Im</a></p>` }));
 console.log(`built: ${posts.length} posts`);
