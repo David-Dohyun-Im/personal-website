@@ -85,6 +85,8 @@ figcaption{margin-top:.6em;font-size:.8125rem;font-weight:400;letter-spacing:0}
 .back:hover{color:var(--bright)}
 h1:has(+:is(.subtitle,time)),.subtitle{margin:0}
 .cover,.post img{display:block;width:100%;height:auto;margin:1.6em 0;border-radius:8px}
+.source{margin-left:.6em;color:inherit;font-size:.8125rem;font-weight:400;text-decoration:underline dotted;text-underline-offset:.2em;transition:color .18s}
+.source:is(:hover,:focus-visible){color:var(--bright)}
 .post{margin-top:1.4em}
 .net,.vector{--net:#1a8cff;margin:2em 0 2.4em}
 .net svg{display:block;width:100%;height:auto;overflow:visible}

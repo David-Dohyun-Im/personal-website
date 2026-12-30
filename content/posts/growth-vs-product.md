@@ -1,6 +1,7 @@
 ---
 title: The "growth vs product" false dichotomy
 date: 2026-04-27
+tweet: https://x.com/davidim/status/2048691306382364923
 ---
 the "growth vs product" false dichotomy is the MOST NONSENSICAL LOGIC in the startup world
 
@@ -22,4 +23,4 @@ so if you actually think rationally, growth and product always have to move toge
 
 so for example, don't cope by trashing founders like roy lee as "founders who don't understand the product" just because you don't get any users
 
-sorry, but you're not just bad at growth you're bad at product too
+sorry, but you're not just bad at growth. you're bad at product too

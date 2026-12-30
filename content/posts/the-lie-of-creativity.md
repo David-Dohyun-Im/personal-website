@@ -1,6 +1,7 @@
 ---
 title: The lie of creativity
 date: 2026-04-29
+tweet: https://x.com/davidim/status/2049233169426301168
 ---
 the biggest mistake early founders make in product selection is "trying to do something creative."
 

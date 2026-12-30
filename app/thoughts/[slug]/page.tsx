@@ -24,6 +24,7 @@ export default async function PostPage(props: Props) {
       <h1 lang={lang}>{p.title}</h1>
       {p.subtitle && <p className="subtitle">{p.subtitle}</p>}
       <time dateTime={p.date}>{longDate(p.date)}</time>
+      {p.tweet && <a className="source" href={p.tweet} target="_blank" rel="noopener">from Twitter</a>}
       {p.cover && <img className="cover" src={p.cover} alt="" />}
       <div className="post" lang={lang}>{body}</div>
     </Page>
