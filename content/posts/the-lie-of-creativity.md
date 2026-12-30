@@ -1,5 +1,5 @@
 ---
-title: The biggest mistake early founders make in product selection
+title: The lie of creativity
 date: 2026-04-29
 ---
 the biggest mistake early founders make in product selection is "trying to do something creative."
