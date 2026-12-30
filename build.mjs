@@ -8,7 +8,7 @@ const layout = ({ title, body, active }) => `<!doctype html>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="David Im — founder of Sume.">
-<link rel="stylesheet" href="/style.css">
+${fontPreloads.join('')}<link rel="stylesheet" href="/style.css">
 </head><body><main>
 <nav><a href="/" class="${active==='home'?'on':''}">David Im</a><a href="/failures" class="${active==='failures'?'on':''}">My failures</a><a href="/blog" class="${active==='blog'?'on':''}">Blog</a></nav>
 ${body}
@@ -30,6 +30,17 @@ const md = src => src.trim().split(/\n{2,}/).map(b => {
 rmSync('dist', { recursive: true, force: true });
 mkdirSync('dist', { recursive: true });
 cpSync('style.css', 'dist/style.css');
+
+// ABC Diatype is licensed: the files must never be committed to this public repo.
+// The Latin WOFF2 subsets live in Vercel env vars (base64) and are written at build time.
+const FONTS = { FONT_DIATYPE_REGULAR: 'diatype-regular.woff2', FONT_DIATYPE_MEDIUM: 'diatype-medium.woff2' };
+const fontPreloads = [];
+for (const [env, file] of Object.entries(FONTS)) {
+  if (!process.env[env]) { console.warn(`${env} is not set: falling back to system fonts`); continue; }
+  mkdirSync('dist/fonts', { recursive: true });
+  writeFileSync('dist/fonts/' + file, Buffer.from(process.env[env], 'base64'));
+  fontPreloads.push(`<link rel="preload" href="/fonts/${file}" as="font" type="font/woff2" crossorigin>`);
+}
 
 // home
 write('dist/index.html', layout({ title: SITE.title, active: 'home', body: `

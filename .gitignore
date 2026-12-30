@@ -1,3 +1,7 @@
 dist
 node_modules
 .vercel
+*.woff
+*.woff2
+*.otf
+*.ttf
