@@ -5,7 +5,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const nodes = [];
   while (walker.nextNode()) {
     const n = walker.currentNode;
-    if (n.data.trim() && !n.parentElement.closest('nav, .fail, .posts, .sign')) nodes.push(n);
+    if (n.data.trim() && !n.parentElement.closest('nav, .fail, .posts, .find')) nodes.push(n);
   }
   const total = nodes.reduce((sum, n) => sum + n.data.length, 0);
   let seen = 0;
@@ -27,5 +27,5 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     el.style.animationDelay = start + i * gap + 'ms';
   });
   later('nav a', 300, 80);
-  later('.fail, .posts, .sign', SWEEP + 100, 0);
+  later('.fail, .posts, .find', SWEEP + 100, 0);
 }

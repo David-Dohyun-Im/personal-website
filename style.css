@@ -8,7 +8,10 @@ p{margin-bottom:1.4em;text-wrap:pretty}
 strong,h1,h2{font-size:inherit;font-weight:500;color:var(--bright)}
 p a,.posts a{color:inherit;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 1.25em/0 1.5px no-repeat;transition:background-size .35s var(--out)}
 p a:hover,p a:focus-visible,.posts a:hover,.posts a:focus-visible{background-size:100% 1.5px}
-.sign{margin:2.75rem 0 0;font-size:.9375rem;color:#8a8a8a}
+.find{margin-top:2.75rem}
+.find div{display:flex;gap:16px;margin-top:.6em}
+.find a{display:flex;color:var(--ink);transition:color .18s}
+.find a:hover{color:var(--bright)}
 
 /* longer pages start at a fixed height instead of being centred */
 .long{place-items:start center;padding:19vh 0 14vh}
