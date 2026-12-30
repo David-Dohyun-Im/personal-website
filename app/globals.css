@@ -12,6 +12,8 @@ h3{margin:1.6em 0 .4em}
 [id]{scroll-margin-top:19vh}
 :is(p,li,blockquote) a{color:inherit;text-decoration:underline dotted;text-decoration-thickness:2px;text-underline-offset:.2em;transition:color .18s}
 :is(p,li,blockquote) a:is(:hover,:focus-visible){color:var(--bright)}
+/* My failures: links without the underline, except Lucktime */
+.plain a:not([data-scene=lucktime]){text-decoration:none}
 @media (hover:hover) and (min-width:1001px){
 .hint{text-decoration:underline dotted;text-decoration-thickness:2px;text-underline-offset:.2em;cursor:default;transition:color .18s}
 .hint:is(:hover,:focus-visible){color:var(--bright)}

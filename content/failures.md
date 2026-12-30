@@ -7,7 +7,7 @@
 
 ## Age 19
 
-- While doing undergraduate research, I was set to write an {{IEEE Transactions}} paper. Then my professor suddenly moved to the US and dropped me.
+- While doing undergraduate research, I was set to write an {{IEEE Transactions}} paper. Then I suddenly moved to the US, and my professor dropped me.
 
 ## Age 20
 
@@ -31,4 +31,4 @@
 
 ## And then
 
-Around that time I met {{Chaewon Huh}}, and in December she joined full-time. Miraculously, within a week we got into {{Founders Inc}}.
+Around that time I met {{Chaewon Huh}}, who joined full-time in December. Miraculously, within a week we got into {{Founders Inc}}.
