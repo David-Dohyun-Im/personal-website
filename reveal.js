@@ -5,11 +5,19 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const nodes = [];
   while (walker.nextNode()) {
     const n = walker.currentNode;
-    if (n.data.trim() && !n.parentElement.closest('nav, .fail, .posts, .find')) nodes.push(n);
+    if (n.data.trim() && !n.parentElement.closest('nav, .fail, .posts, .find, .scene')) nodes.push(n);
   }
   const total = nodes.reduce((sum, n) => sum + n.data.length, 0);
   let seen = 0;
   for (const n of nodes) {
+    // a link fades in whole, so its dotted underline stays in one piece
+    const a = n.parentElement.closest('a');
+    if (a) {
+      a.classList.add('in');
+      a.style.animationDelay = Math.round(seen / total * SWEEP) + 'ms';
+      seen += n.data.length;
+      continue;
+    }
     const parts = n.data.split(/(\s+)/).map(t => {
       const at = seen;
       seen += t.length;

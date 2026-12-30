@@ -17,6 +17,12 @@ Body. Separate paragraphs with a blank line. Supports ## and ### headings, > quo
 
 Put images in `images/`.
 
+## Linking a name
+On the home page and My failures, write `{{Korea University}}` and it becomes a dotted link that shows a picture on hover. Names, links and photo credits are in `places.mjs`; the pictures are in `images/scenes/`. Photo licenses are listed at `/images/scenes/credits.txt`.
+
+## Side rail
+On long pages, each `##` heading gets a dash in the side rail, and the dash for the section being read is highlighted. Posts get one when they have two or more headings; the blog list gets one per year once there is more than one year.
+
 ## Local build
 `node build.mjs` → `dist/`
 
