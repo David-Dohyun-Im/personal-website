@@ -18,8 +18,8 @@
 
 ## Age 21
 
-- I built several products, but I didn't know how to market them, couldn't do anything with them, and failed.
-- With {{Lucktime}}, I gathered tens of thousands of users but couldn't monetize, and it failed.
+- I skipped classes to build products, but never got users.
+- My first product with real users! With {{Lucktime}}, I gathered tens of thousands of users but couldn't monetize, and the team fell apart.
 - Near the end of 21, I prepared another company, built around a "music diffusion model for sample generation." I tried to gather users and failed.
 
 ## Age 22

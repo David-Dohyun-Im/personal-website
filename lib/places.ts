@@ -8,7 +8,7 @@ const CC = 'https://creativecommons.org/licenses/', WM = 'https://commons.wikime
 const BYSA = ['CC BY-SA 4.0', CC + 'by-sa/4.0'], BY = ['CC BY 4.0', CC + 'by/4.0'];
 export const PLACES: Record<string, Place> = {
   'Korea University': { href: 'https://www.korea.edu/', scene: 'korea-campus', by: 'Mannaa mohamed', lic: BYSA, src: WM + 'Korea_University_Anam_Campus.jpg' },
-  'a leader at my church': { scene: 'church-stage', left: true },
+  'a leader at my church': { scene: 'church-guitar', left: true },
   'Sume': { href: '/sume', scene: 'sume' },
   'IEEE Transactions': { href: 'https://www.ieee.org/', scene: 'ieee', by: 'ProjectManhattan', lic: ['CC0', 'https://creativecommons.org/publicdomain/zero/1.0/'], src: WM + 'IEEE_Transactions_on_education.jpg' },
   'Coursera': { href: 'https://www.coursera.org/', scene: 'coursera', by: 'Coolcaesar', lic: BY, src: WM + '381_E._Evelyn_Avenue.jpg' },
