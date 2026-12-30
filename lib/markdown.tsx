@@ -36,12 +36,16 @@ export function render(src: string) {
       out.push(...words(line.slice(at, m.index)));
       at = m.index + m[0].length;
       if (m[1]) {
-        const place = PLACES[m[1]];
-        if (!place) throw new Error('No such place: ' + m[1]);
-        if (place.scene) scenes.add(m[1]);
+        const [name, href] = m[1].split('|');
+        const place = PLACES[name];
+        if (!place) throw new Error('No such place: ' + name);
+        if (place.scene) scenes.add(name);
         const next = line.slice(at).match(/^[.,;:!?]+/)?.[0] ?? '';
         at += next.length;
-        out.push(anchor(m[1], place.href, place.scene));
+        const link = anchor(name, href ?? place.href, place.scene);
+        out.push(place.bio
+          ? <span key={key++} className="who">{link}<span className="card"><b>{place.name ?? name}</b> {inline(place.bio)}</span></span>
+          : link);
         // plain inline, so it never wraps away from the name
         if (next) out.push(<span key={key++} className="in" style={delay()}>{next}</span>);
       }

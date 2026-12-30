@@ -30,6 +30,17 @@ li::marker{color:#a3a3a3;font-variant-numeric:tabular-nums}
 .scene.left.on{transform:none}
 .scene small{position:absolute;right:12px;bottom:10px;padding:2px 6px;border-radius:4px;background:#fafafacc;font-size:.625rem;font-weight:400;line-height:1.4;letter-spacing:0}
 
+/* the card above an investor's name */
+.card{display:none}
+@media (hover:hover) and (min-width:1001px){
+.who{position:relative;display:inline-block}
+.card{display:block;position:absolute;z-index:2;left:-14px;bottom:calc(100% + 6px);width:max-content;max-width:340px;padding:10px 14px;border-radius:10px;background:#fff;box-shadow:0 0 0 1px #0000000f,0 6px 24px #0000001a;color:var(--ink);font-size:.875rem;font-weight:400;line-height:1.45;letter-spacing:0;visibility:hidden;opacity:0;transform:translateY(4px);transition:opacity .18s,transform .3s var(--out),visibility 0s .18s}
+.card::after{content:"";position:absolute;inset:100% 0 auto;height:8px} /* keeps it open on the way up from the name */
+.card b{display:block;font-weight:500;color:var(--bright)}
+.card a{text-decoration-thickness:1px}
+.who:is(:hover,:focus-within) .card{visibility:visible;opacity:1;transform:none;transition-delay:0s}
+}
+
 /* the icons under the letter */
 .find{display:flex;gap:16px;margin-top:4.5rem}
 .find a{display:flex;color:var(--ink);transition:color .18s}

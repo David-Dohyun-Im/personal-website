@@ -3,17 +3,18 @@
 ## Middle & high school
 
 - In middle school, I failed the admissions process for a top private high school.
-- In high school, I ranked first in my entire grade. But because of COVID, {{Seoul National University}} changed its recommendation-track requirements, and I couldn't even apply.
+- In high school, I ranked first in my entire grade. But because of COVID, Seoul National University changed its recommendation-track requirements, and I couldn't apply.
 
 ## Age 19
 
+- (This one was good.) My father suddenly got a job in the US, so I took a leave of absence from school and moved there.
 - While doing undergraduate research, I was set to write an {{IEEE Transactions}} paper. Then I suddenly moved to the US, and my professor dropped me.
 
 ## Age 20
 
 - So I decided to try for an internship instead. For four months I took {{Coursera}} courses, filled out projects, and prepared for coding interviews, then applied to 200 internships. I was rejected by every one, without a single interview offer.
-- (This one was good.) My father suddenly got a job in the US, so I took a leave of absence from school and moved there.
-- To start a business, I spent a year learning everything from HTML and CSS to React. I launched an "online lecture and tutor matching platform," and it failed. My Reel got 2 views.
+- To start a business, I spent a year learning everything from HTML and CSS to React. Then ChatGPT was launched.
+- I started my first business and failed. I launched an "personal tutor matching platform" and got no users. My Reel got 2 views.
 
 ## Age 21
 
