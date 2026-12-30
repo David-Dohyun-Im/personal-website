@@ -15,6 +15,7 @@ export const PLACES: Record<string, Place> = {
   'ICLR': { href: 'https://iclr.cc/', scene: 'iclr', by: 'TheGlobetrotter', lic: BYSA, src: WM + 'ICLR_2026_Main_Stage.jpg' },
   'Kakao': { href: 'https://www.kakaocorp.com/', scene: 'kakao', by: 'Shwangtianyuan', lic: BYSA, src: WM + 'Kakao_Friends_at_172_East_Nanjing_Road-20220828.jpg' },
   'LG': { href: 'https://www.lgcorp.com/', scene: 'lg', by: 'Seoul Metropolitan Government', lic: BY, src: WM + 'Yeouido_Park_(%EC%97%AC%EC%9D%98%EB%8F%84%EA%B3%B5%EC%9B%90)_2013178_002_%EC%9B%90%EA%B2%BD2_resize.jpg' },
+  'Chase': { href: 'https://www.chasehuh.com/', scene: 'chase' },
   'Chaewon Huh': { href: 'https://x.com/chasehuh' },
   'Founders Inc': { href: 'https://f.inc/', scene: 'founders-inc', by: 'Gregory Varnum', lic: BYSA, src: WM + 'View_from_Fort_Mason_-_March_2018_(0082).jpg' },
 };
