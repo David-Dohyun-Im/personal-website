@@ -1,7 +1,7 @@
 ---
-title: 첫 글
+title: First post
 date: 2026-12-30
 ---
-블로그를 열었다. 앞으로 만들고, 실패하고, 배운 것들을 하나씩 적어두려고 한다.
+I opened a blog. I'll write down, one post at a time, the things I build, the things I fail at, and what I learn from them.
 
-실패 목록은 [My failures](/failures)에 있다.
+My list of failures is at [My failures](/failures).
