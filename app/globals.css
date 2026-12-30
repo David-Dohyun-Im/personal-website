@@ -26,7 +26,8 @@ li::marker{color:#a3a3a3;font-variant-numeric:tabular-nums}
 .scene.on{opacity:1;filter:none;transform:none}
 .scene.left{inset:0 auto 0 0;background-position:100% 50%;transform:translateX(-12px)}
 .scene.left.on{transform:none}
-.scene.whole{inset:16px auto calc(50vh + 64px) 10px;width:calc(50vw - 290px);background-size:contain;background-position:50% 100%}
+.scene.whole{width:44vw;background-size:contain;background-position:0 100%}
+.scene.whole.on{opacity:.45}
 .scene small{position:absolute;right:12px;bottom:10px;padding:2px 6px;border-radius:4px;background:#fafafacc;font-size:.625rem;font-weight:400;line-height:1.4;letter-spacing:0}
 
 /* the card above an investor's name */
