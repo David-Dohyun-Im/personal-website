@@ -4,10 +4,10 @@ const SITE = { name: 'David Im', title: 'David Im' };
 const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 
 const layout = ({ title, body, active }) => `<!doctype html>
-<html lang="ko"><head>
+<html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>
-<meta name="description" content="David Im — Sume 창업자.">
+<meta name="description" content="David Im — founder of Sume.">
 <link rel="stylesheet" href="/style.css">
 </head><body><main>
 <nav><a href="/" class="${active==='home'?'on':''}">David Im</a><a href="/failures" class="${active==='failures'?'on':''}">My failures</a><a href="/blog" class="${active==='blog'?'on':''}">Blog</a></nav>
@@ -34,10 +34,10 @@ cpSync('style.css', 'dist/style.css');
 // home
 write('dist/index.html', layout({ title: SITE.title, active: 'home', body: `
 <h1>David Im</h1>
-<p>고려대를 졸업하고 <a href="https://sume.com">Sume</a>를 창업하고 있다.</p>
-<p>원래는 research scientist가 되기 위해 system 2 reasoning을 공부했다. 그러다 내 꿈이 떠올라서 창업을 했다.</p>
-<p>내 꿈은 진리의 추구와 영생, 그리고 주변 사람들을 행복하게 하는 것이다.</p>
-<p>단기 목표는 Sume를 빌리언 단위의 회사로 성장시키는 것이다.</p>
+<p>I graduated from Korea University and I'm building <a href="https://sume.com">Sume</a>.</p>
+<p>I originally set out to become a research scientist, and studied system 2 reasoning. Then I remembered my dream, and started a company.</p>
+<p>My dream is the pursuit of truth and eternal life, and to make the people around me happy.</p>
+<p>My short-term goal is to grow Sume into a billion-dollar company.</p>
 <div class="sections">
 <p><a href="/failures">My failures</a></p>
 <p><a href="/blog">Blog</a></p>
