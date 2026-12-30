@@ -53,7 +53,31 @@ h1{margin-bottom:.9em}
 .posts a{color:var(--bright)}
 figure{margin:0 0 2.2em}
 figure img{display:block;width:100%;height:auto;border-radius:8px}
-.moments :is(img,video){display:block;width:100%;height:auto;margin-bottom:12px;border-radius:8px;background:#ededed}
+.moments :is(img,video){display:block;width:100%;height:auto;border-radius:8px;background:#ededed}
+.moments>*{margin-bottom:12px}
+.clip{position:relative;overflow:hidden;border-radius:8px;color:#fff}
+.clip button{display:grid;place-items:center;padding:0;border:0;background:none;color:inherit;cursor:pointer}
+.clip svg{display:block;width:18px;height:18px;fill:currentColor}
+.clip .line{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round}
+.clip .toggle{position:absolute;inset:0;width:100%}
+.clip .toggle svg{width:44px;height:44px;opacity:0;filter:drop-shadow(0 1px 10px #0006);transform:scale(.9);transition:opacity .2s,transform .3s var(--out)}
+.clip[data-paused] .toggle svg{opacity:.95;transform:none}
+.clip .controls{position:absolute;inset:auto 0 0;display:flex;align-items:center;gap:12px;padding:36px 14px 8px;background:linear-gradient(#0000,#0006);opacity:0;pointer-events:none;transition:opacity .25s}
+.clip:is([data-shown],:has(:focus-visible)) .controls{opacity:1}
+.clip:is([data-shown],:has(:focus-visible)) .controls>*{pointer-events:auto}
+@media (hover:hover){.clip:hover .controls{opacity:1}.clip:hover .controls>*{pointer-events:auto}}
+.clip input{--at:0%;flex:1;min-width:0;height:24px;margin:0;appearance:none;background:linear-gradient(90deg,#fff var(--at),#ffffff59 var(--at)) 0 50%/100% 2px no-repeat;cursor:pointer}
+.clip input:is(:hover,:focus-visible){background-size:100% 3px}
+.clip input::-webkit-slider-thumb{appearance:none;width:10px;height:10px;border-radius:50%;background:#fff;opacity:0;transition:opacity .15s}
+.clip input::-moz-range-thumb{width:10px;height:10px;border:0;border-radius:50%;background:#fff;opacity:0;transition:opacity .15s}
+.clip input:is(:hover,:focus-visible)::-webkit-slider-thumb{opacity:1}
+.clip input:is(:hover,:focus-visible)::-moz-range-thumb{opacity:1}
+.clip .sound{display:flex;align-items:center}
+.clip .sound button{width:26px;height:26px}
+.clip .sound input{flex:none;width:0;opacity:0;transition:width .25s var(--out),opacity .2s,margin .25s var(--out)}
+.clip .sound:has(:focus-visible) input{width:56px;margin-right:6px;opacity:1}
+@media (hover:hover){.clip .sound:hover input{width:56px;margin-right:6px;opacity:1}}
+.clip :focus-visible{outline:2px solid #fff;outline-offset:-3px;border-radius:8px}
 figcaption{margin-top:.6em;font-size:.8125rem;font-weight:400;letter-spacing:0}
 
 /* a post */
