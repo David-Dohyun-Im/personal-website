@@ -51,8 +51,7 @@ h1{margin-bottom:.9em}
 .posts a{color:var(--bright)}
 figure{margin:0 0 2.2em}
 figure img{display:block;width:100%;height:auto;border-radius:8px}
-.moments{columns:2;column-gap:12px}
-.moments img{display:block;width:100%;height:auto;margin-bottom:12px;border-radius:8px;background:#ededed;break-inside:avoid}
+.moments :is(img,video){display:block;width:100%;height:auto;margin-bottom:12px;border-radius:8px;background:#ededed}
 figcaption{margin-top:.6em;font-size:.8125rem;font-weight:400;letter-spacing:0}
 
 /* a post */
@@ -61,6 +60,7 @@ figcaption{margin-top:.6em;font-size:.8125rem;font-weight:400;letter-spacing:0}
 h1:has(+:is(.subtitle,time)),.subtitle{margin:0}
 .cover,.post img{display:block;width:100%;height:auto;margin:1.6em 0;border-radius:8px}
 .post{margin-top:1.4em}
+.post hr{width:3rem;margin:2.4em 0;border:0;border-top:1px solid #d4d4d4}
 .post blockquote{padding-left:1em;border-left:2px solid #dcdcdc}
 
 .scene.left small{right:auto;left:12px}

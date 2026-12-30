@@ -7,7 +7,7 @@ David Im's personal website, https://dohyun.im. Next.js (App Router), fully prer
 - My failures: `content/failures.md`
 - Thoughts: create `content/posts/<slug>.md` and push. It appears at `/thoughts` and `/thoughts/<slug>` (format below)
 - Sume: `content/sume.md`
-- Moments: put photos in `public/images/moments/` and list them in `content/moments.json` (file, width, height, alt). Strip location data first: the repo is public
+- Moments: put photos in `public/images/moments/` and list them in `content/moments.json` (file, width, height, alt). A video is an `.mp4` there, with its first frame next to it as a `.webp` of the same name. Strip location data first: the repo is public
 
 ```
 ---
@@ -17,7 +17,7 @@ subtitle: One line under the title (optional)
 cover: /images/cover.jpg (optional)
 draft: true (optional, keeps the post off the site)
 ---
-Body. Separate paragraphs with a blank line. Supports ## and ### headings, > quotes, - and 1. lists, ![alt](/images/x.jpg), [links](url), **bold**, *italic*.
+Body. Separate paragraphs with a blank line. Supports ## and ### headings, > quotes, - and 1. lists, `---` lines, ![alt](/images/x.jpg), [links](url), **bold**, *italic*.
 ```
 
 Put images in `public/images/`.

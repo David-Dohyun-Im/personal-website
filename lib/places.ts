@@ -2,8 +2,8 @@
 // hovering it fades in public/images/scenes/<scene>.webp beside the text.
 // `left` puts the picture on the left (on the home page they alternate); without `href` the words only show their picture.
 // {{Name|https://…}} links somewhere else for that one mention.
-// `bio` shows a card above the name instead of a picture; `name` is what the card calls them, if not the same.
-export type Place = { bio?: string; name?: string; href?: string; scene?: string; left?: boolean; by?: string; lic?: string[]; src?: string };
+// `bio` shows a card above the name instead of a picture.
+export type Place = { bio?: string; href?: string; scene?: string; left?: boolean; by?: string; lic?: string[]; src?: string };
 const CC = 'https://creativecommons.org/licenses/', WM = 'https://commons.wikimedia.org/wiki/File:';
 const BYSA = ['CC BY-SA 4.0', CC + 'by-sa/4.0'];
 export const PLACES: Record<string, Place> = {
@@ -18,7 +18,7 @@ export const PLACES: Record<string, Place> = {
   // investors, on the Sume page
   'Brian Yun': { href: 'https://x.com/brianyunmd', bio: 'CEO at [Endo Health](https://endohealth.ai)' },
   'Juyoung Hong': { href: 'https://www.linkedin.com/in/juyoung-hong', bio: 'CEO at [Rapport Labs](https://rapportlabs.kr)' },
-  'Kibaek Ryu': { href: 'https://x.com/kibaekr', name: 'Keith Ryu', bio: 'Ex-CEO at [Fountain](https://www.fountain.com)' },
+  'Keith Ryu': { href: 'https://x.com/kibaekr', bio: 'Ex-CEO at [Fountain](https://www.fountain.com)' },
   'Woonyeon Kim': { href: 'https://www.linkedin.com/in/jacobwkim', bio: 'CEO at [Gravity Labs](https://www.ahealth.app)' },
   'Vincent Zhu': { href: 'https://x.com/vincentzhu', bio: 'Building [SpaceXSI](https://x.com/SpaceXSI), ex-growth at [Cursor](https://cursor.com)' },
   'Jae Ahn': { href: 'https://www.linkedin.com/in/jaegu-ahn', bio: 'Ex-VC at [Bass Ventures](https://bass.vc), ex-Bain' },
