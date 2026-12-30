@@ -1,16 +1,16 @@
 import type { Metadata } from 'next';
 import Page from '@/components/Page';
-import { read } from '@/lib/content';
-import { render } from '@/lib/markdown';
+import moments from '@/content/moments.json';
 
 export const metadata: Metadata = { title: 'Moments' };
 
 export default function Moments() {
-  const { body, scenes } = render(read('moments.md'));
   return (
-    <Page path="/moments" scenes={scenes}>
+    <Page path="/moments">
       <h1>Moments</h1>
-      {body.length ? body : <p>Nothing here yet.</p>}
+      <div className="moments">
+        {moments.map(({ file, width, height, alt }) => <img key={file} src={`/images/moments/${file}`} width={width} height={height} alt={alt} />)}
+      </div>
     </Page>
   );
 }

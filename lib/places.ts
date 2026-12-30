@@ -1,10 +1,12 @@
 // Names in the text that link out. Write {{Name}} in any page or post and it becomes a dotted link;
 // hovering it fades in public/images/scenes/<scene>.webp beside the text.
-export type Place = { href: string; scene?: string; by?: string; lic?: string[]; src?: string };
+// `left` puts the picture on the left; without `href` the words only show their picture.
+export type Place = { href?: string; scene?: string; left?: boolean; by?: string; lic?: string[]; src?: string };
 const CC = 'https://creativecommons.org/licenses/', WM = 'https://commons.wikimedia.org/wiki/File:';
 const BYSA = ['CC BY-SA 4.0', CC + 'by-sa/4.0'], BY = ['CC BY 4.0', CC + 'by/4.0'];
 export const PLACES: Record<string, Place> = {
-  'Korea University': { href: 'https://www.korea.edu/', scene: 'korea-university', by: 'Mannaa mohamed', lic: BYSA, src: WM + 'Korea_University_Anam_Campus.jpg' },
+  'Korea University': { href: 'https://www.korea.edu/', scene: 'korea', left: true, by: 'Mannaa mohamed', lic: BYSA, src: WM + 'Korea_University_Anam_Campus.jpg' },
+  'a leader at my church': { scene: 'church' },
   'Sume': { href: 'https://www.sume.com/', scene: 'sume' },
   'Seoul National University': { href: 'https://en.snu.ac.kr/', scene: 'snu', by: 'วิทวัส มงคลนวเสถียร', lic: BYSA, src: WM + 'SNU_Maingate.jpg' },
   'IEEE Transactions': { href: 'https://www.ieee.org/', scene: 'ieee', by: 'ProjectManhattan', lic: ['CC0', 'https://creativecommons.org/publicdomain/zero/1.0/'], src: WM + 'IEEE_Transactions_on_education.jpg' },

@@ -1,8 +1,8 @@
 import Link from 'next/link';
 
-const TABS = [['Thoughts', '/thoughts'], ['Moments', '/moments'], ['Music', '/music']];
+const TABS = [['Thoughts', '/thoughts'], ['Moments', '/moments']];
 
-/** The three pages, at the left edge. The one being read has the longer, darker dash. */
+/** The two pages, at the left edge. The one being read has the longer, darker dash. */
 export default function Rail({ path }: { path: string }) {
   return (
     <nav aria-label="Pages">

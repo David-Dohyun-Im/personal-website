@@ -7,7 +7,7 @@ export const slugify = (t: string) => t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu
 const SWEEP = 800; // ms for the opening fade to travel down the text
 
 /** Minimal markdown: ## and ### headings, > quotes, - and 1. lists, ![alt](src), [text](url), **bold**, *em*,
- *  {{Name}} for a place in places.ts. A photo or a sound file on its own line gets its text as a caption. */
+ *  {{Name}} for a place in places.ts. A photo on its own line gets its text as a caption. */
 export function render(src: string) {
   const scenes = new Set<string>();
   const total = src.length;
@@ -20,9 +20,10 @@ export function render(src: string) {
     return w.trim() ? <span key={key++} className="in word" style={style}>{w}</span> : w;
   });
   // a link fades in whole, so its dotted underline stays in one piece
-  const anchor = (text: string, href: string, scene?: string) => {
+  const anchor = (text: string, href?: string, scene?: string) => {
     const props = { className: 'in', style: delay(), 'data-scene': scene };
     seen += text.length;
+    if (!href) return <span key={key++} tabIndex={0} {...props} className="in hint">{text}</span>;
     return href.startsWith('/')
       ? <Link key={key++} href={href} {...props}>{text}</Link>
       : <a key={key++} href={href} target="_blank" rel="noopener" {...props}>{text}</a>;
@@ -39,9 +40,9 @@ export function render(src: string) {
         if (place.scene) scenes.add(m[1]);
         const next = line.slice(at).match(/^[.,;:!?]+/)?.[0] ?? '';
         at += next.length;
-        // keep the punctuation on the same line as the name
-        const a = anchor(m[1], place.href, place.scene);
-        out.push(next ? <span key={key++} className="keep">{a}{words(next)}</span> : a);
+        out.push(anchor(m[1], place.href, place.scene));
+        // plain inline, so it never wraps away from the name
+        if (next) out.push(<span key={key++} className="in" style={delay()}>{next}</span>);
       }
       else if (m[3]) out.push(<img key={key++} src={m[3]} alt={m[2]} />);
       else if (m[5]) out.push(anchor(m[4], m[5]));
@@ -56,7 +57,7 @@ export function render(src: string) {
     const [, caption, file] = block.match(/^!\[([^\]]*)\]\(([^)]+)\)$/) ?? [];
     if (file) return (
       <figure key={key++}>
-        {/\.(mp3|m4a|wav|ogg)$/i.test(file) ? <audio controls preload="none" src={file} aria-label={caption} /> : <img src={file} alt={caption} loading="lazy" />}
+        <img src={file} alt={caption} loading="lazy" />
         {caption && <figcaption>{caption}</figcaption>}
       </figure>
     );

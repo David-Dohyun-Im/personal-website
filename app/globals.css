@@ -5,22 +5,27 @@
 html{overflow-y:scroll;background:#fafafa}
 body{min-height:100svh;padding:19vh 0 14vh;color:var(--ink);font:500 1.3125rem/1.55 "ABC Diatype",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
 main{width:min(520px,100vw - 3rem);margin:0 auto}
-p,ul,ol,blockquote{margin-bottom:1.4em;text-wrap:pretty}
+p,ul,ol,blockquote{margin-bottom:1.4em}
 strong,h1,h2,h3{font-size:inherit;font-weight:500;color:var(--bright)}
 h2{margin:2.2em 0 .5em}
 h3{margin:1.6em 0 .4em}
 [id]{scroll-margin-top:19vh}
 :is(p,li,blockquote) a{color:inherit;text-decoration:underline dotted;text-decoration-thickness:2px;text-underline-offset:.2em;transition:color .18s}
 :is(p,li,blockquote) a:is(:hover,:focus-visible){color:var(--bright)}
-.keep{white-space:nowrap}
+@media (hover:hover) and (min-width:1001px){
+.hint{text-decoration:underline dotted;text-decoration-thickness:2px;text-underline-offset:.2em;cursor:default;transition:color .18s}
+.hint:is(:hover,:focus-visible){color:var(--bright)}
+}
 time{font-size:.8125rem;font-weight:400;white-space:nowrap}
 ol,ul{padding-left:1.7em}
-li{margin-bottom:.7em;text-wrap:pretty}
+li{margin-bottom:.7em}
 li::marker{color:#a3a3a3;font-variant-numeric:tabular-nums}
 
 /* the picture behind a hovered name: dots that thin out toward the text (see lib/places.ts) */
 .scene{position:fixed;z-index:-1;inset:0 0 0 auto;width:42vw;background:0/cover no-repeat;opacity:0;filter:blur(6px);transform:translateX(12px);transition:opacity .4s var(--out),filter .4s var(--out),transform .5s var(--out);pointer-events:none}
 .scene.on{opacity:1;filter:none;transform:none}
+.scene.left{inset:0 auto 0 0;transform:translateX(-12px)}
+.scene.left.on{transform:none}
 .scene small{position:absolute;right:12px;bottom:10px;padding:2px 6px;border-radius:4px;background:#fafafacc;font-size:.625rem;font-weight:400;line-height:1.4;letter-spacing:0}
 
 /* the icons under the letter */
@@ -28,14 +33,15 @@ li::marker{color:#a3a3a3;font-variant-numeric:tabular-nums}
 .find a{display:flex;color:var(--ink);transition:color .18s}
 .find a:hover{color:var(--bright)}
 
-/* thoughts, moments, music */
+/* thoughts, moments */
 h1{margin-bottom:.9em}
 .posts{list-style:none;padding:0;margin:0}
 .posts li{display:flex;justify-content:space-between;align-items:baseline;gap:1.5rem;margin-bottom:.5em}
 .posts a{color:var(--bright)}
 figure{margin:0 0 2.2em}
-figure :is(img,audio){display:block;width:100%}
-figure img{height:auto;border-radius:8px}
+figure img{display:block;width:100%;height:auto;border-radius:8px}
+.moments{columns:2;column-gap:12px}
+.moments img{display:block;width:100%;height:auto;margin-bottom:12px;border-radius:8px;background:#ededed;break-inside:avoid}
 figcaption{margin-top:.6em;font-size:.8125rem;font-weight:400;letter-spacing:0}
 
 /* a post */
@@ -45,6 +51,8 @@ h1:has(+:is(.subtitle,time)),.subtitle{margin:0}
 .cover,.post img{display:block;width:100%;height:auto;margin:1.6em 0;border-radius:8px}
 .post{margin-top:1.4em}
 .post blockquote{padding-left:1em;border-left:2px solid #dcdcdc}
+
+.scene.left small{right:auto;left:12px}
 
 /* the rail: down the left edge, or a row at the top on small screens */
 nav{position:absolute;z-index:1;top:1.25rem;left:max(1.5rem,50vw - 260px);display:flex;gap:1.25rem;font-size:.8125rem;font-weight:400;line-height:1.2;letter-spacing:0;white-space:nowrap}

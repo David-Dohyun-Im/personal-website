@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 
 /** The picture for each linked name, faded in beside the text while the name is hovered or focused. */
-export default function Scenes({ scenes }: { scenes: { scene: string; credit?: string }[] }) {
+export default function Scenes({ scenes }: { scenes: { scene: string; left?: boolean; credit?: string }[] }) {
   const [on, setOn] = useState<string>();
   const [ready, setReady] = useState(false);
 
@@ -14,7 +14,7 @@ export default function Scenes({ scenes }: { scenes: { scene: string; credit?: s
       setReady(true);
       for (const { scene } of scenes) new Image().src = `/images/scenes/${scene}.webp`;
     }, 600);
-    const nameOf = (e: Event) => (e.target as Element).closest?.<HTMLElement>('a[data-scene]')?.dataset.scene;
+    const nameOf = (e: Event) => (e.target as Element).closest?.<HTMLElement>('[data-scene]')?.dataset.scene;
     const enter = (e: Event) => {
       if (!canHover.matches) return; // checked each time, since the window can be resized
       if (nameOf(e) && (e.type !== 'focusin' || (e.target as Element).matches(':focus-visible'))) setReady(true);
@@ -34,8 +34,8 @@ export default function Scenes({ scenes }: { scenes: { scene: string; credit?: s
     };
   }, [scenes]);
 
-  return scenes.map(({ scene, credit }) => (
-    <div key={scene} className={on === scene ? 'scene on' : 'scene'} aria-hidden="true"
+  return scenes.map(({ scene, left, credit }) => (
+    <div key={scene} className={['scene', left && 'left', on === scene && 'on'].filter(Boolean).join(' ')} aria-hidden="true"
       style={ready ? { backgroundImage: `url(/images/scenes/${scene}.webp)` } : undefined}>
       {credit && <small>{credit}</small>}
     </div>

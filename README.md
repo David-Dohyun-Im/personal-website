@@ -6,8 +6,7 @@ David Im's personal website, https://dohyun.im. Next.js (App Router), fully prer
 - Home: `content/home.md`
 - My failures: `content/failures.md`
 - Thoughts: create `content/posts/<slug>.md` and push. It appears at `/thoughts` and `/thoughts/<slug>` (format below)
-- Moments: put photos in `public/images/moments/` and add `![Caption](/images/moments/x.jpg)` to `content/moments.md`, one per paragraph
-- Music: put files in `public/music/` and add `![Title](/music/x.mp3)` to `content/music.md`, one per paragraph
+- Moments: put photos in `public/images/moments/` and list them in `content/moments.json` (file, width, height, alt). Strip location data first: the repo is public
 
 ```
 ---
@@ -26,7 +25,7 @@ Put images in `public/images/`.
 Write `{{Korea University}}` in any text and it becomes a dotted link that shows a picture on hover. Names, links and photo credits are in `lib/places.ts`; the pictures are in `public/images/scenes/`. Photo licenses are listed at `/images/scenes/credits.txt`.
 
 ## Side rail
-The three tabs are in `components/Rail.tsx`.
+The two tabs are in `components/Rail.tsx`.
 
 ## Local
 `npm install`, then `npm run dev`.

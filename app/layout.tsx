@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import Opening from '@/components/Opening';
+import moments from '@/content/moments.json';
 import { posts } from '@/lib/content';
 import './globals.css';
 
@@ -13,7 +14,9 @@ export const metadata: Metadata = {
 
 const fonts = ['regular', 'medium'].map(w => `/fonts/diatype-${w}.woff2`).filter(f => existsSync('public' + f));
 
-const routes = ['/', '/thoughts', '/moments', '/music', '/failures', ...posts().slice(0, 10).map(p => `/thoughts/${p.slug}`)];
+const routes = ['/', '/thoughts', '/moments', '/failures', ...posts().slice(0, 10).map(p => `/thoughts/${p.slug}`)];
+
+const images = moments.map(m => `/images/moments/${m.file}`);
 
 export default function Layout({ children }: { children: ReactNode }) {
   return (
@@ -24,7 +27,7 @@ export default function Layout({ children }: { children: ReactNode }) {
       </head>
       <body>
         {children}
-        <Opening routes={routes} />
+        <Opening routes={routes} images={images} />
       </body>
     </html>
   );
