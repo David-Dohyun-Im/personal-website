@@ -5,7 +5,7 @@ David Im's personal website, https://dohyun.im. Next.js (App Router), fully prer
 ## Editing the text
 - Home: `content/home.md`
 - My failures: `content/failures.md`
-- A new post: create `content/posts/<slug>.md` and push. It appears in the list on the home page and at `/blog/<slug>`.
+- A new post: create `content/posts/<slug>.md` and push. It appears in the list on the home page and at `/blog/<slug>`. With no published posts, the home page has no blog section.
 
 ```
 ---
@@ -13,6 +13,7 @@ title: Title
 date: 2026-12-30
 subtitle: One line under the title (optional)
 cover: /images/cover.jpg (optional)
+draft: true (optional, keeps the post off the site)
 ---
 Body. Separate paragraphs with a blank line. Supports ## and ### headings, > quotes, - and 1. lists, ![alt](/images/x.jpg), [links](url), **bold**, *italic*.
 ```
