@@ -7,7 +7,8 @@
 
 ## Age 19
 
-- While doing undergraduate research, I was set to write an IEEE Transactions paper. Then I suddenly moved to the US, and my professor dropped me.
+- I applied to 10 undergraduate research internships and was rejected by all of them.
+- I finally made it into one lab in my own department. The professor said he'd help me publish an IEEE paper, so I worked hard, but I was left on my own and spent six months just teaching myself.
 
 ## Age 20
 
