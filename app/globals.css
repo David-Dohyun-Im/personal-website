@@ -110,7 +110,47 @@ h1:has(+:is(.subtitle,time)),.subtitle{margin:0}
 .vector ul::after{inset:0 0 0 auto;border:1.5px solid var(--bright);border-left:0}
 .vector .out li{color:var(--net);font-weight:500}
 .vector i{flex:1;max-width:72px;min-width:10px;height:1.5px;margin:0 6px;background:linear-gradient(90deg,#d4d4d4,var(--net))}
-@media (max-width:600px){.net text{font-size:18px}.net .heads text{font-size:16px}.vector{gap:6px;font-size:.875rem}.vector ul{padding:6px 10px}.vector i{margin:0 2px}}
+.draw{--net:#1a8cff;margin:2em 0 2.4em}
+.draw>svg{display:block;width:100%;height:auto;overflow:visible}
+.draw text{font-size:14px;font-weight:400;letter-spacing:0;fill:var(--ink)}
+.draw .main{fill:var(--bright);font-weight:500}
+.draw :is(path,rect,polygon){fill:none;stroke:var(--net);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.draw .solid{fill:var(--net);stroke:none}
+.draw .soft{fill:#a9d2fd}
+.draw .node{fill:#fafafa;stroke:var(--net);stroke-width:1.5}
+.draw .faint{stroke:#b9dafd;stroke-width:1}
+.draw .wash{fill:#1a8cff0d;stroke:none}
+.draw .wash.faint{stroke:#b9dafd}
+.draw .line{stroke-width:2.5}
+.draw .pane{fill:#1a8cff26;stroke-width:2}
+.draw .axis{stroke:#b4b4b4}
+.draw .go{animation:go 3.2s ease-in-out infinite alternate}
+@keyframes go{to{transform:translate(var(--x),var(--y))}}
+.draw .path{stroke:#a9d2fd;stroke-width:2}
+.draw .run{stroke:var(--net);stroke-dasharray:1 1.1;animation:run 7s ease-in-out infinite}
+@keyframes run{0%{stroke-dashoffset:1.05}65%,88%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+.draw .cube path{stroke:#8f8f8f;stroke-width:1.1}
+.draw .cube .hidden{stroke:#d2d2d2}
+.draw .cube.on path{stroke:var(--net);stroke-width:1.75}
+.draw .cube.on .hidden{stroke:#a9d2fd;stroke-width:1.25}
+.draw .path.small{stroke:var(--net);stroke-width:2.5;vector-effect:non-scaling-stroke}
+.draw .cube .body{fill:none;stroke:none}
+.draw .cube.on .body{fill:#f0f7ff}
+.love .solid{fill:#a3a3a3}
+.love .path:not(.small){stroke:#dadada}
+.views>svg{max-width:250px;margin:0 auto;cursor:grab;touch-action:pan-y}
+.views>svg:active{cursor:grabbing}
+.views>div{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.views button{padding:6px 0 10px;border:0;border-radius:10px;background:none;color:var(--ink);font:inherit;font-size:.8125rem;font-weight:400;letter-spacing:0;cursor:pointer;transition:background .18s,color .18s}
+.views button svg{display:block;width:68px;margin:0 auto}
+.views button:is(:hover,[aria-pressed=true]){color:var(--bright)}
+.views button[aria-pressed=true]{background:#f0f0f0}
+.draw .wire{stroke:#a9d2fd;stroke-width:2}
+.draw .pulse{stroke:var(--net);stroke-width:4.5;stroke-dasharray:.001 1.2;stroke-dashoffset:.1;animation:pulse 2.5s linear infinite}
+.draw .wave{transition:opacity .5s var(--out),stroke-width .5s var(--out);animation:wave 1.8s ease-in-out infinite}
+@keyframes wave{50%{stroke-opacity:.35}}
+@media (prefers-reduced-motion:reduce){.draw :is(.go,.run,.wave){animation:none}.draw .pulse{display:none}}
+@media (max-width:600px){.draw text{font-size:17px}.net text{font-size:18px}.net .heads text{font-size:16px}.vector{gap:6px;font-size:.875rem}.vector ul{padding:6px 10px}.vector i{margin:0 2px}}
 @media (prefers-reduced-motion:reduce){.net .pulse{display:none}}
 .post hr{width:3rem;margin:2.4em 0;border:0;border-top:1px solid #d4d4d4}
 .post blockquote{padding-left:1em;border-left:2px solid #dcdcdc}
