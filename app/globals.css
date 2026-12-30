@@ -23,7 +23,9 @@ li::marker{color:#a3a3a3;font-variant-numeric:tabular-nums}
 .scene.on{opacity:1;filter:none;transform:none}
 .scene small{position:absolute;right:12px;bottom:10px;padding:2px 6px;border-radius:4px;background:#fafafacc;font-size:.625rem;font-weight:400;line-height:1.4;letter-spacing:0}
 
-/* home, below the letter */
+/* home: the letter fills the first screen and the blog waits just below it */
+.letter{min-height:calc(81svh - 9.5rem)}
+.letter p:last-child{margin:0}
 main>section h2{margin:0 0 .6em}
 main>section{margin-top:4.5rem}
 .posts{list-style:none;padding:0;margin:0}

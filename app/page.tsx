@@ -9,7 +9,7 @@ export default function Home() {
   const all: Stop[] = [...stops, ['Blog', 'blog']];
   return (
     <Page path="/" stops={all} scenes={scenes}>
-      {body}
+      <div className="letter">{body}</div>
       <section className="late">
         <h2 id="blog">Blog</h2>
         <ul className="posts">
