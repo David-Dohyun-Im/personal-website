@@ -31,4 +31,4 @@
 
 ## And then
 
-Around that time I met {{Chaewon Huh}}, who joined full-time in December. Miraculously, within a week we got into {{Founders Inc}}.
+Around that time I met {{Chase Huh}}, and in December he joined full-time. Miraculously, within a week we got into {{Founders Inc}}.
