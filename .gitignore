@@ -1,6 +1,11 @@
-dist
 node_modules
+.next
+out
+dist
 .vercel
+.env*
+next-env.d.ts
+*.tsbuildinfo
 *.woff
 *.woff2
 *.otf

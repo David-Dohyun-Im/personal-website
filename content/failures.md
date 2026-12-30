@@ -1,0 +1,34 @@
+**My failures.** People only brag about their successes. I believe my failures are what made me. So here they are, listed.
+
+## Middle & high school
+
+1. In middle school, I failed the admissions process for a top private high school.
+2. In high school, I ranked first in my entire grade. But because of COVID, {{Seoul National University}} changed its recommendation-track requirements, and I couldn't even apply.
+
+## Age 19
+
+3. While doing undergraduate research, I was set to write an {{IEEE Transactions}} paper. Then my professor suddenly moved to the US and dropped me.
+
+## Age 20
+
+4. So I decided to try for an internship instead. For four months I took {{Coursera}} courses, filled out projects, and prepared for coding interviews, then applied to 200 internships. I was rejected by every one, without a single interview offer.
+5. (This one was good.) My father suddenly got a job in the US, so I took a leave of absence from school and moved there.
+6. To start a business, I spent a year learning everything from HTML and CSS to React. I launched an "online lecture and tutor matching platform," and it failed. My Reel got 2 views.
+
+## Age 21
+
+7. I built several products, but I didn't know how to market them, couldn't do anything with them, and failed.
+8. With {{Lucktime}}, I gathered tens of thousands of users but couldn't monetize, and it failed.
+9. Near the end of 21, I prepared another company, built around a "music diffusion model for sample generation." I tried to gather users and failed.
+
+## Age 22
+
+10. I thought: "Instead of going through one company to eventually do something meaningful, why not build something directly tied to the vision of my life?" So I started building an AI Bible super app. For six months I met pastors and seminary professors, and whittled down theology and philosophy until I finally had a product. And I failed at marketing again. Through those two years of failures, my belief in building fast and shipping fast only grew stronger.
+11. With half a year left until graduation, I didn't have the money to move to the US. To pursue an AI PhD there, I started undergraduate research and got as far as writing an {{ICLR}} paper. Then I told my professor I was going to study in the US instead of doing a master's in Korea, and a master's student in the lab took over my paper. Five months gone.
+12. In September, I figured I'd try for an internship in Korea. I applied to {{Kakao}}, {{LG}}, and startups, and was rejected by all of them.
+13. Half forced into it, I started a company in August. I switched ideas every three days and tried dozens over four months. Every one failed.
+14. I parted ways with a co-founder I had grown close to.
+
+## And then
+
+Around that time I met {{Chaewon Huh}}, and in December she joined full-time. Miraculously, within a week we got into {{Founders Inc}}.
