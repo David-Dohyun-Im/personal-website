@@ -1,1 +1,1 @@
-{ "buildCommand": "node build.mjs", "outputDirectory": "dist", "cleanUrls": true }
+{ "framework": "nextjs", "buildCommand": "npm run build", "outputDirectory": ".next" }

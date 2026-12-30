@@ -1,8 +1,9 @@
-// Names in the text that link out. Write {{Name}} in a page and it becomes a dotted link;
-// hovering it fades in images/scenes/<scene>.webp beside the text.
+// Names in the text that link out. Write {{Name}} in any page or post and it becomes a dotted link;
+// hovering it fades in public/images/scenes/<scene>.webp beside the text.
+export type Place = { href: string; scene?: string; by?: string; lic?: string[]; src?: string };
 const CC = 'https://creativecommons.org/licenses/', WM = 'https://commons.wikimedia.org/wiki/File:';
 const BYSA = ['CC BY-SA 4.0', CC + 'by-sa/4.0'], BY = ['CC BY 4.0', CC + 'by/4.0'];
-export const PLACES = {
+export const PLACES: Record<string, Place> = {
   'Korea University': { href: 'https://www.korea.edu/', scene: 'korea-university', by: 'Mannaa mohamed', lic: BYSA, src: WM + 'Korea_University_Anam_Campus.jpg' },
   'Sume': { href: 'https://www.sume.com/', scene: 'sume' },
   'Seoul National University': { href: 'https://en.snu.ac.kr/', scene: 'snu', by: 'วิทวัส มงคลนวเสถียร', lic: BYSA, src: WM + 'SNU_Maingate.jpg' },
@@ -15,20 +16,3 @@ export const PLACES = {
   'Chaewon Huh': { href: 'https://x.com/chasehuh' },
   'Founders Inc': { href: 'https://f.inc/', scene: 'founders-inc', by: 'Gregory Varnum', lic: BYSA, src: WM + 'View_from_Fort_Mason_-_March_2018_(0082).jpg' },
 };
-export const link = html => {
-  const used = new Set();
-  html = html.replace(/\{\{([^}]+)\}\}/g, (_, name) => {
-    const p = PLACES[name];
-    if (!p) throw new Error('No such place: ' + name);
-    if (p.scene) used.add(name);
-    return `<a href="${p.href}" target="_blank" rel="noopener"${p.scene ? ` data-scene="${p.scene}"` : ''}>${name}</a>`;
-  });
-  const scenes = [...used].map(name => {
-    const { scene, by, lic } = PLACES[name];
-    return `<div class="scene" id="scene-${scene}" aria-hidden="true">${by ? `<small>Photo: ${by}, ${lic[0]}</small>` : ''}</div>`;
-  }).join('\n');
-  return { html, scenes };
-};
-// plain-text credits, served at /images/scenes/credits.txt
-export const credits = () => 'Photos shown behind the text on dohyun.im. Each was cropped, lightened and turned into a halftone;\nthe halftone versions are shared under the same license as the original.\n\n' +
-  Object.entries(PLACES).filter(([, p]) => p.by).map(([name, p]) => `${name}\n  Photo by ${p.by}, ${p.lic[0]} (${p.lic[1]})\n  ${p.src}\n`).join('\n');
