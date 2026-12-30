@@ -19,7 +19,7 @@
 ## Age 21
 
 - I skipped classes to build products, but never got users.
-- My first product with real users! With {{Lucktime}}, I gathered tens of thousands of users but couldn't monetize, and the team fell apart.
+- Finally got my first customers! With {{Lucktime}}, I gathered tens of thousands of users but couldn't monetize, and the team fell apart.
 - Near the end of 21, I prepared another company, built around a "music diffusion model for sample generation." I tried to gather users and failed.
 
 ## Age 22
