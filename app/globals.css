@@ -65,6 +65,14 @@ nav a::before{content:"";width:13px;height:2px;margin-right:10px;border-radius:2
 nav a:is(:hover,:focus-visible)::before{opacity:.38}
 nav a[aria-current]::before{width:24px;opacity:.85}
 }
+@media (hover:hover) and (pointer:fine) and (min-width:1001px){
+nav{left:0;padding:2.5rem 3rem 2.5rem 1.75rem}
+nav a{position:relative;width:max-content;min-width:28px;height:29px;padding:0}
+nav a::before{position:absolute;left:0;margin:0}
+nav span{max-width:0;overflow:hidden;opacity:0;filter:blur(4px);transform:translateX(-6px);transition:opacity .25s,filter .35s var(--out),transform .4s var(--out)}
+nav:is(:hover,:focus-within) a::before{width:6px;opacity:0}
+nav:is(:hover,:focus-within) span{max-width:12rem;opacity:1;filter:none;transform:none}
+}
 @media (max-width:1000px){body{padding-top:14vh}}
 
 /* the opening fade, first page only (see components/Opening.tsx) */
