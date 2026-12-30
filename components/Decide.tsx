@@ -34,7 +34,7 @@ export function AgentAndCompany() {
 
 const AREAS = [
   { area: 'Product', who: 'Chase', loud: true },
-  { area: 'Korea sales', who: 'Sangwoo', loud: false },
+  { area: 'Engineering', who: 'Chase', loud: false },
 ];
 
 /** The same person giving context in two areas, loud in one and quiet in the other. */

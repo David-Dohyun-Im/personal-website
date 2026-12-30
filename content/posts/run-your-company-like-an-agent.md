@@ -24,6 +24,6 @@ A context provider's voice can be loud or quiet.
 
 In product, Chase is the decision maker and I'm a context provider. My voice is loud here. I go beyond sharing opinions and direct where we're headed, and Chase makes the execution decisions based on that direction.
 
-In Korea sales, it's the opposite. Sangwoo is the decision maker and I'm a context provider again, but a quiet one. I share my opinion along the way and leave the direction to him.
+In engineering, it's the opposite. Chase is the decision maker and I'm a context provider again, but a quiet one. I share a light opinion on something like the harness structure, and Chase does almost all of the building.
 
 So a great organization is one where people hand each other the right context, and everyone makes decisions in their own area as fast and as well as they can.
