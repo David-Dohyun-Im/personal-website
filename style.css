@@ -10,11 +10,11 @@ h1{font-size:2.25rem;margin-bottom:18px}
 h2{font-size:1.5rem;margin-bottom:12px}
 .subtitle{color:#666}
 nav{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:32px}
-nav a{color:#666;font-size:.8rem;text-decoration:none;padding-bottom:4px;border-bottom:2px solid transparent}
+nav a{color:#666;font-size:.8rem;line-height:1.2;text-decoration:none;margin-top:6px;padding-bottom:4px;border-bottom:2px solid transparent}
 nav a:hover{color:#1a1a1a}
 nav a[aria-current]{color:#1a1a1a;border-color:#1a1a1a}
 section{margin-bottom:32px}
-.intro{margin-top:40px}
+.intro{margin-top:47px}
 .social{display:flex;align-items:center;gap:16px;height:24px}
 .social a{display:flex;color:#666}
 .social a:hover{color:#1a1a1a}
