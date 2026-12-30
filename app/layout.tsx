@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 const fonts = ['regular', 'medium'].map(w => `/fonts/diatype-${w}.woff2`).filter(f => existsSync('public' + f));
 
-const routes = ['/', '/failures', ...posts().slice(0, 10).map(p => `/blog/${p.slug}`)];
+const routes = ['/', '/thoughts', '/moments', '/music', '/failures', ...posts().slice(0, 10).map(p => `/thoughts/${p.slug}`)];
 
 export default function Layout({ children }: { children: ReactNode }) {
   return (

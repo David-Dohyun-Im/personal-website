@@ -2,15 +2,13 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { PLACES } from './places';
 
-export type Stop = [label: string, id: string];
 export const slugify = (t: string) => t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '');
 
 const SWEEP = 800; // ms for the opening fade to travel down the text
 
 /** Minimal markdown: ## and ### headings, > quotes, - and 1. lists, ![alt](src), [text](url), **bold**, *em*,
- *  {{Name}} for a place in places.ts, and <!-- Label --> to give the next paragraph a stop on the side rail. */
+ *  {{Name}} for a place in places.ts. A photo or a sound file on its own line gets its text as a caption. */
 export function render(src: string) {
-  const stops: Stop[] = [];
   const scenes = new Set<string>();
   const total = src.length;
   let seen = 0, key = 0;
@@ -54,20 +52,22 @@ export function render(src: string) {
     return out;
   });
 
-  let label = '';
-  const body = src.trim().split(/\n{2,}/).map(block => {
-    block = block.replace(/^<!-- (.+?) -->\n/, (_, l) => { label = l; return ''; });
-    const stop = (text: string) => { const id = slugify(text); stops.push([text, id]); return id; };
-    if (block.startsWith('## ')) return <h2 key={key++} id={stop(block.slice(3))}>{inline(block.slice(3))}</h2>;
+  const body = src.trim().split(/\n{2,}/).filter(Boolean).map(block => {
+    const [, caption, file] = block.match(/^!\[([^\]]*)\]\(([^)]+)\)$/) ?? [];
+    if (file) return (
+      <figure key={key++}>
+        {/\.(mp3|m4a|wav|ogg)$/i.test(file) ? <audio controls preload="none" src={file} aria-label={caption} /> : <img src={file} alt={caption} loading="lazy" />}
+        {caption && <figcaption>{caption}</figcaption>}
+      </figure>
+    );
+    if (block.startsWith('## ')) return <h2 key={key++} id={slugify(block.slice(3))}>{inline(block.slice(3))}</h2>;
     if (block.startsWith('### ')) return <h3 key={key++}>{inline(block.slice(4))}</h3>;
     if (block.startsWith('> ')) return <blockquote key={key++}>{inline(block.replace(/^> ?/gm, ''))}</blockquote>;
     const lines = block.split('\n');
     if (lines.every(l => l.startsWith('- '))) return <ul key={key++}>{lines.map(l => <li key={key++}>{inline(l.slice(2))}</li>)}</ul>;
     if (lines.every(l => /^\d+\. /.test(l)))
       return <ol key={key++} start={parseInt(block)}>{lines.map(l => <li key={key++}>{inline(l.replace(/^\d+\. /, ''))}</li>)}</ol>;
-    const id = label ? stop(label) : undefined;
-    label = '';
-    return <p key={key++} id={id}>{inline(block)}</p>;
+    return <p key={key++}>{inline(block)}</p>;
   });
-  return { body, stops, scenes: [...scenes] };
+  return { body, scenes: [...scenes] };
 }

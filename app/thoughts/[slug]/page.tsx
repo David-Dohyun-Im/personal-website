@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import Page from '@/components/Page';
 import { longDate, posts } from '@/lib/content';
 import { render } from '@/lib/markdown';
@@ -18,10 +17,9 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 
 export default async function PostPage(props: Props) {
   const p = await find(props);
-  const { body, stops, scenes } = render(p.body);
+  const { body, scenes } = render(p.body);
   return (
-    <Page path={`/blog/${p.slug}`} stops={stops} scenes={scenes}>
-      <Link className="back" href="/#blog">← Blog</Link>
+    <Page path={`/thoughts/${p.slug}`} back={['Thoughts', '/thoughts']} scenes={scenes}>
       <h1>{p.title}</h1>
       {p.subtitle && <p className="subtitle">{p.subtitle}</p>}
       <time dateTime={p.date}>{longDate(p.date)}</time>
