@@ -14,7 +14,7 @@ export default function Page({ path, back = ['David Im', '/'], scenes = [], chil
       <main>
         {path !== '/' && <Link className="back" href={back[1]}>← {back[0]}</Link>}
         {children}
-        <Scenes scenes={scenes.map(name => ({ scene: PLACES[name].scene!, left: PLACES[name].left, credit: PLACES[name].by && `Photo: ${PLACES[name].by}, ${PLACES[name].lic![0]}` }))} />
+        <Scenes scenes={scenes.map(name => ({ scene: PLACES[name].scene!, left: PLACES[name].left, whole: PLACES[name].whole, credit: PLACES[name].by && `Photo: ${PLACES[name].by}, ${PLACES[name].lic![0]}` }))} />
       </main>
     </>
   );

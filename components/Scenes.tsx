@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 
 /** The picture for each linked name, faded in beside the text while the name is hovered or focused. */
-export default function Scenes({ scenes }: { scenes: { scene: string; left?: boolean; credit?: string }[] }) {
+export default function Scenes({ scenes }: { scenes: { scene: string; left?: boolean; whole?: boolean; credit?: string }[] }) {
   const [on, setOn] = useState<string>();
   const [ready, setReady] = useState(false);
 
@@ -34,8 +34,8 @@ export default function Scenes({ scenes }: { scenes: { scene: string; left?: boo
     };
   }, [scenes]);
 
-  return scenes.map(({ scene, left, credit }) => (
-    <div key={scene} className={['scene', left && 'left', on === scene && 'on'].filter(Boolean).join(' ')} aria-hidden="true"
+  return scenes.map(({ scene, left, whole, credit }) => (
+    <div key={scene} className={['scene', left && 'left', whole && 'whole', on === scene && 'on'].filter(Boolean).join(' ')} aria-hidden="true"
       style={ready ? { backgroundImage: `url(/images/scenes/${scene}.webp)` } : undefined}>
       {credit && <small>{credit}</small>}
     </div>

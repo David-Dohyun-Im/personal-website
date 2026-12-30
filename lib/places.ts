@@ -1,14 +1,15 @@
 // Names in the text that link out. Write {{Name}} in any page or post and it becomes a dotted link;
 // hovering it fades in public/images/scenes/<scene>.webp beside the text.
 // `left` puts the picture on the left (on the home page they alternate); without `href` the words only show their picture.
+// `whole` fits all of a wide picture in the margin, above the side rail.
 // {{Name|https://…}} links somewhere else for that one mention.
 // `bio` shows a card above the name instead of a picture.
-export type Place = { bio?: string; href?: string; scene?: string; left?: boolean; by?: string; lic?: string[]; src?: string };
+export type Place = { bio?: string; href?: string; scene?: string; left?: boolean; whole?: boolean; by?: string; lic?: string[]; src?: string };
 const CC = 'https://creativecommons.org/licenses/', WM = 'https://commons.wikimedia.org/wiki/File:';
 const BYSA = ['CC BY-SA 4.0', CC + 'by-sa/4.0'];
 export const PLACES: Record<string, Place> = {
-  'Korea University': { href: 'https://www.korea.edu/', scene: 'korea-campus', by: 'Mannaa mohamed', lic: BYSA, src: WM + 'Korea_University_Anam_Campus.jpg' },
-  'a leader at my church': { scene: 'church-guitar', left: true },
+  'Korea University': { scene: 'korea-campus', by: 'Mannaa mohamed', lic: BYSA, src: WM + 'Korea_University_Anam_Campus.jpg' },
+  'a leader at my church': { scene: 'church-band', left: true, whole: true },
   'Sume': { href: '/sume', scene: 'sume' },
   'Lucktime': { href: 'https://www.luckti.me/', scene: 'lucktime' },
   'Chase': { href: 'https://www.chasehuh.com/', scene: 'chase-david', left: true },
