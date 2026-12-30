@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 const fonts = ['regular', 'medium'].map(w => `/fonts/diatype-${w}.woff2`).filter(f => existsSync('public' + f));
 
-const routes = ['/', '/thoughts', '/moments', '/failures', ...posts().slice(0, 10).map(p => `/thoughts/${p.slug}`)];
+const routes = ['/', '/thoughts', '/moments', '/sume', '/failures', ...posts().slice(0, 10).map(p => `/thoughts/${p.slug}`)];
 
 const images = moments.map(m => `/images/moments/${m.file}`);
 
