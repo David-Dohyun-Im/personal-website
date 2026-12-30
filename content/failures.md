@@ -2,7 +2,7 @@
 
 ## Middle & high school
 
-- In middle school, I failed the admissions process for a private high school.
+- Starting at 12, I studied more than 10 hours a day, every day, through three years of middle school to get into a private high school. I was rejected.
 - In high school, I ranked first in my entire grade. But because of COVID, Seoul National University changed its recommendation-track requirements, and I couldn't apply.
 
 ## Age 19
