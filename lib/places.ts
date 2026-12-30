@@ -9,7 +9,7 @@ const CC = 'https://creativecommons.org/licenses/', WM = 'https://commons.wikime
 const BYSA = ['CC BY-SA 4.0', CC + 'by-sa/4.0'];
 export const PLACES: Record<string, Place> = {
   'Korea University': { scene: 'korea-campus', by: 'Mannaa mohamed', lic: BYSA, src: WM + 'Korea_University_Anam_Campus.jpg' },
-  'a leader at my church': { scene: 'church-stage', left: true, whole: true },
+  'a leader at my church': { scene: 'church-corner', left: true, whole: true },
   'Sume': { href: '/sume', scene: 'sume' },
   'Lucktime': { href: 'https://www.luckti.me/', scene: 'lucktime' },
   'Chase': { href: 'https://www.chasehuh.com/', scene: 'chase-david', left: true },
