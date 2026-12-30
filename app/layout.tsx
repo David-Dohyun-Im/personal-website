@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import Opening from '@/components/Opening';
 import moments from '@/content/moments.json';
 import { posts } from '@/lib/content';
+import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css'; // Korean text; loads only the characters a page uses
 import './globals.css';
 
 export const metadata: Metadata = {
