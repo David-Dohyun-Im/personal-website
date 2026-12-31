@@ -1,6 +1,7 @@
 import { existsSync } from 'node:fs';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import { Analytics } from '@vercel/analytics/next';
 import Opening from '@/components/Opening';
 import moments from '@/content/moments.json';
 import { posts } from '@/lib/content';
@@ -29,6 +30,7 @@ export default function Layout({ children }: { children: ReactNode }) {
       <body>
         {children}
         <Opening routes={routes} images={images} />
+        <Analytics />
       </body>
     </html>
   );
